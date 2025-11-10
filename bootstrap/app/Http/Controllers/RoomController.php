@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Room;
+use Illuminate\Http\Request;
+
+class RoomController extends Controller
+{
+    public function index() {
+        $rooms = Room::all();
+        return view('rooms.index', compact('rooms'));
+    }
+
+    public function create() {
+        return view('rooms.create');
+    }
+
+    public function store(Request $request) {
+        Room::create($request->all());
+        return redirect('/rooms');
+    }
+}
